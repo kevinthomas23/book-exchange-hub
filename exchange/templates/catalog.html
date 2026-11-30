@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h1>Book Catalog</h1>
+<form method="get" class="search"><input name="q" value="{{ q }}" placeholder="Search title, author, ISBN"><button>Search</button></form>
+<div class="grid">
+{% for b in page %}
+<div class="card"><h3><a href="{{ b.get_absolute_url }}">{{ b.title }}</a></h3>
+<p>{{ b.author }} · Ed. {{ b.edition }}</p>
+<span class="badge {{ b.status }}">{{ b.get_status_display }}</span>
+<small>by {{ b.owner.username }}</small></div>
+{% empty %}<p>No books found.</p>{% endfor %}
+</div>
+{% if page.paginator.num_pages > 1 %}
+<div class="pager">
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">Previous</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}{% if q %}&q={{ q }}{% endif %}">Next</a>{% endif %}
+</div>{% endif %}
+{% endblock %}

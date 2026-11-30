@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save</button> <a href="{% url 'catalog' %}">Cancel</a></form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ book.title }}{% endblock %}{% block content %}
+<h1>{{ book.title }} <span class="badge {{ book.status }}">{{ book.get_status_display }}</span></h1>
+<p><b>Author:</b> {{ book.author }} · <b>ISBN:</b> {{ book.isbn }} · <b>Edition:</b> {{ book.edition }} · <b>Copies:</b> {{ book.copies }}</p>
+<p>{{ book.description|linebreaksbr }}</p>
+<p><small>Listed by {{ book.owner.username }} on {{ book.created|date:"d M Y" }}</small></p>
+{% if user == book.owner %}
+<a class="btn" href="{% url 'book_update' book.pk %}">Edit</a>
+<a class="btn danger" href="{% url 'book_delete' book.pk %}">Delete</a>
+<h2>Requests</h2>
+{% for r in reqs %}<div class="card"><b>{{ r.requester.username }}</b>: {{ r.message }}</div>{% empty %}<p>No requests yet.</p>{% endfor %}
+{% elif book.status == "available" %}
+<h2>Request to borrow</h2>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button>Send request</button></form>
+{% else %}<p>This book is currently {{ book.get_status_display|lower }}.</p>{% endif %}
+{% endblock %}
